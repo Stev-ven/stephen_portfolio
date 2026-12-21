@@ -1,65 +1,50 @@
-
-
-
-.header{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem;
-    position: fixed;
-    width: 100%;
-    height: 90px;
-    z-index: 10;
-}
-.nav-menu li{
-  list-style: none;
-  padding: 0 1rem;
-}
-.nav-menu li a{
-  font-size: 1.3rem;
-  font-weight: 500;
-}
-.header-bg{
-    background-color: rgba(0, 0, 0, 0.85);
-    transition: 0.5s;
-}  
-.hamburger{
-    display: none;
-}
-.nav-menu{
-    display: flex;
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fff;
+  border-bottom: 2px solid var(--gold);
 }
 
-
-.hamburger{
-    display: none;
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  padding-block: 0.75rem;
 }
-@media screen and (max-width: 1040px) {
-    .nav-menu{
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100vh;
-      background: rgba(0, 0, 0, 0.9);
-      position: absolute;
-      top: 0;
-      left: -100%;
-      z-index: -3;
-      transition: 0.3s;
-    }
-    .nav-menu.active{
-      left: 0;
-    }
-    
-    .nav-menu li{
-      padding: 1rem 0;
-    }
-    .nav-menu li a{
-      font-size: 2rem;
-    }
-    .hamburger{
-      display: initial;
-    }
+
+.logo {
+  padding-block: 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 1.75rem;
+}
+
+.nav-menu a {
+  display: block;
+  padding-block: 0.625rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+@media (max-width: 480px) {
+  .header {
+    position: static;
   }
-   
+}

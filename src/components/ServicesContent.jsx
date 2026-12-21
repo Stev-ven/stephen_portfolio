@@ -3,16 +3,12 @@ import "./ServicesStyles.css";
 /*import frontend developer icon*/
 import { FaReact, FaHtml5, FaCss3Alt, FaJs, FaBootstrap, FaPhp, FaDatabase,  FaLaravel } from 'react-icons/fa';
 
-
-import React from 'react'
-
 const ServicesContent = () => {
   return (
-    <div className="services-container">
-        <h1 className="services-heading">What I Can Do For You</h1>
-        <div className="services-wrapper">
+    <div className="services-container wrap">
+                <div className="services-wrapper">
           <div className="frontend">
-             <h1>Frontend</h1>
+             <h2>Frontend</h2>
               <ul>
                 <li>Designing and developing specialized web applications 
                 tailored to specific business needs.</li>
@@ -33,7 +29,7 @@ const ServicesContent = () => {
           
 
           <div className="backend">
-             <h1>Backend</h1>
+             <h2>Backend</h2>
               <ul>
                 <li>Designing and developing specialized web applications 
                 tailored to specific business needs.</li>

@@ -1,20 +1,12 @@
-import Navbar from '../components/Navbar';
-import Heroimg2 from '../components/Heroimg2';
-import Footer from '../components/Footer';
-import React from 'react'
-import ServicesContent from '../components/ServicesContent';
+import Heroimg2 from '../components/Heroimg2'
+import ServicesContent from '../components/ServicesContent'
 
-
-const Services = () => {
-  return (
-    <div>
-        <Navbar />
-        <Heroimg2 heading="Services." text="What I Can Do For You!."/>
-        <ServicesContent />
-        <Footer />
-    </div>
-    
-  )
-}
+// Not linked yet: add a route in App.jsx and a link in Navbar.jsx to publish it.
+const Services = () => (
+  <>
+    <Heroimg2 heading="Services" text="What I can do for you." />
+    <ServicesContent />
+  </>
+)
 
 export default Services

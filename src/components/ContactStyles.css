@@ -1,0 +1,24 @@
+/* Photo behind a white panel, so the form stays easy to read. */
+.contact {
+  padding: clamp(1.5rem, 6vw, 5rem) clamp(0.75rem, 5vw, 3rem);
+  background: #d8c8b8 url('../assets/contact bg.avif') center / cover;
+}
+
+.contact-panel {
+  max-width: 800px;
+  margin-inline: auto;
+  background: #fff;
+  border-radius: 6px;
+}
+
+.contact-panel .wrap {
+  padding-inline: clamp(1.25rem, 5vw, 2.5rem);
+}
+
+.contact-panel .page-heading {
+  padding-top: clamp(2rem, 5vw, 3rem);
+}
+
+.contact-panel .contact-form {
+  padding-block: 2rem clamp(2rem, 5vw, 3rem);
+}

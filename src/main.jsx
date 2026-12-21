@@ -1,12 +1,16 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import App from './App.jsx'
+import { HashRouter } from 'react-router-dom'
+import '@fontsource-variable/archivo'
+import '@fontsource-variable/overpass'
 import './index.css'
-import { HashRouter, BrowserRouter } from 'react-router-dom'
+import App from './App.jsx'
 
+// HashRouter keeps page links working on GitHub Pages, which can't rewrite URLs.
 createRoot(document.getElementById('root')).render(
-  <HashRouter>
-    <App />
-  </HashRouter>,
+  <StrictMode>
+    <HashRouter>
+      <App />
+    </HashRouter>
+  </StrictMode>,
 )

@@ -1,17 +1,13 @@
-import React from 'react';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
-import AboutContent from '../components/AboutContent';
-import Heroimg2 from '../components/Heroimg2';
+import Heroimg2 from '../components/Heroimg2'
+import AboutContent from '../components/AboutContent'
+import SkillsCard from '../components/SkillsCard'
 
-const About = () => {
-  return (
-    <div>
-      <Navbar />
-       <Heroimg2 heading="ABOUT ME" text="Im a fullstack developer"/>
-      <AboutContent />
-      <Footer />
-    </div>
-  )
-}
+const About = () => (
+  <>
+    <Heroimg2 heading="About me" text="A full-stack developer in Accra, Ghana." />
+    <AboutContent />
+    <SkillsCard />
+  </>
+)
+
 export default About

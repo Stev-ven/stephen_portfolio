@@ -1,18 +1,18 @@
-import React from 'react';
-import Navbar from '../components/Navbar';
-import Heroimg2 from '../components/Heroimg2';
-import Form from '../components/Form';
-import Footer from '../components/Footer';
+import '../components/ContactStyles.css'
+import Heroimg2 from '../components/Heroimg2'
+import Form from '../components/Form'
 
-const Contact = () => {
-  return (
-    <div>
-        <Navbar />
-        <Heroimg2 heading="CONTACT." text="Get in touch with me. "/>
-        <Form />
-        <Footer />
+const Contact = () => (
+  <section className="contact">
+    <div className="contact-panel">
+      <Heroimg2
+        centered
+        heading="Get in touch"
+        text="Send me a message here, or use the email and phone numbers below."
+      />
+      <Form />
     </div>
-  )
-}
+  </section>
+)
 
 export default Contact

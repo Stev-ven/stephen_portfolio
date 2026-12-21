@@ -1,52 +1,19 @@
-import "./Navbar.styles.css";
-import React, { useState } from 'react'
-import { Link } from "react-router-dom";
+import './Navbar.styles.css'
+import { Link, NavLink } from 'react-router-dom'
 
-import { FaBars, FaTimes } from 'react-icons/fa';
-
-
-const Navbar = () => {
-    const [click, setClick] = useState(false); 
-    const handleClick = () => setClick(!click);
-
-    const [color, setColor] = useState(false);
-    const changeColor = () => {
-       if(window.scrollY >=1){
-        setColor(true);
-       }else{
-        setColor(false);
-       }
-    }
-
-    window.addEventListener("scroll", changeColor);
-  
-    return (
-    <div className={color ? "header header-bg" : "header"}>
-        <Link to="/">
-          
-          <h1><span class="custom-tag">&lt;stephen /&gt;</span></h1>
-
-        </Link>
-        <ul className={click ? "nav-menu active" : "nav-menu"}>
-          
-            <li><Link to="/">Home</Link></li>
-            <li><Link to="/about">About</Link></li>
-            <li><Link to="/projects">Projects</Link></li>
-            {/* <li><Link to="/services">services</Link></li> */}
-            <li><Link to="/contact">Contact</Link></li>
-          
+const Navbar = () => (
+  <header className="header">
+    <div className="wrap header-inner">
+      <Link to="/" className="logo" aria-label="Stephen, home">&lt;stephen /&gt;</Link>
+      <nav aria-label="Main">
+        <ul className="nav-menu">
+          <li><NavLink to="/about">About</NavLink></li>
+          <li><NavLink to="/projects">Projects</NavLink></li>
+          <li><NavLink to="/contact">Contact</NavLink></li>
         </ul>
-        <div className="hamburger" onClick={handleClick}> 
-            {click ? ( 
-              <FaTimes size={20} style={{color:
-                 "#fff"}} />
-            ) : (
-             <FaBars size={20} style={{color: "#fff"
-            }} /> 
-             )}
-        </div>
+      </nav>
     </div>
-  )
-}
+  </header>
+)
 
 export default Navbar

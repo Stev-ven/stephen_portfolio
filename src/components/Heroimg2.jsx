@@ -1,18 +1,12 @@
-import "./Heroimg2Styles.css";
+import './Heroimg2Styles.css'
 
-import React from 'react'
+const Heroimg2 = ({ heading, text, centered = false }) => (
+  <div className={centered ? 'page-heading page-heading-centered' : 'page-heading'}>
+    <div className="wrap">
+      <h1>{heading}</h1>
+      <p>{text}</p>
+    </div>
+  </div>
+)
 
-class Heroimg2 extends React.Component {
-    render(){
-        return (
-            <div className="project-img">
-              <div className="heading">
-                 <h1>{this.props.heading}</h1>
-                 <p>{this.props.text}</p>
-              </div>
-            </div>
-          )
-        }
-
-    }
 export default Heroimg2

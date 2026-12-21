@@ -1,43 +1,16 @@
-import "./SkillsCardStyles.css";
-import { Link } from "react-router-dom";
+import './SkillsCardStyles.css'
 
-import React from 'react'
-
-const SkillsCard = () => {
-  return (
-    <div className="skills">
-        <div className="card-container">
-           <div className="card">
-             <h3>- Frontend -</h3>
-             <span className="bar"></span>
-             <p className="btc">CSS</p>
-             <p className="btc">javaScript</p>
-             <p className="btc">React.js</p>
-             <p className="btc">Next.js</p>
-             <p className="btc">Tailwind/Bootstrap</p>
-             <Link to ="/contact" className="btn">Hire Me</Link>
-           </div>
-           <div className="card">
-             <h3>- Backend -</h3>
-             <span className="bar"></span>
-             <p className="btc">PHP</p>
-             <p className="btc">Laravel</p>
-             <p className="btc">MySQL</p>
-             <Link to ="/contact" className="btn">Hire Me</Link>
-           </div>
-           {/* <div className="card">
-             <h3>- Frontend -</h3>
-             <span className="bar"></span>
-             <p className="btc">CSS</p>
-             <p className="btc">javaScript</p>
-             <p className="btc">React.js</p>
-             <p className="btc">Tailwind/Bootstrap</p>
-             <Link to ="/contact" className="btn">Hire Me</Link>
-           </div> */}
-           
-        </div>
+const SkillsCard = () => (
+  <section className="wrap skills" aria-label="Skills">
+    <div className="skills-half">
+      <h2>Frontend</h2>
+      <p>React.js, Next.js, Phoenix LiveView, JavaScript, Tailwind CSS, Bootstrap, HTML and CSS</p>
     </div>
-  )
-}
+    <div className="skills-half skills-back">
+      <h2>Backend</h2>
+      <p>Elixir (Phoenix), Python (FastAPI), PHP (Laravel) and MySQL</p>
+    </div>
+  </section>
+)
 
 export default SkillsCard

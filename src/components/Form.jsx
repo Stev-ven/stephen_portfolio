@@ -1,6 +1,10 @@
 import './FormStyles.css'
 import { useRef, useState } from 'react'
-import emailjs from '@emailjs/browser'
+
+// Web3Forms emails each message to the address the access key was created with.
+// The key is meant to be public, so it can live in the page.
+const WEB3FORMS_URL = 'https://api.web3forms.com/submit'
+const WEB3FORMS_KEY = '8f96426c-cf52-4ab0-ad94-f98c823e46c0'
 
 const Form = () => {
   const form = useRef(null)
@@ -11,13 +15,19 @@ const Form = () => {
     setStatus('sending')
 
     try {
-      await emailjs.sendForm('service_g8w2869', 'template_a9em1fg', form.current, {
-        publicKey: 'gIWed3JCNFHvrfVKV',
+      const response = await fetch(WEB3FORMS_URL, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form.current),
       })
+      const result = await response.json().catch(() => ({}))
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || `HTTP ${response.status}`)
+      }
       form.current.reset()
       setStatus('sent')
     } catch (error) {
-      console.error('EmailJS could not send the message:', error)
+      console.error('Web3Forms could not send the message:', error)
       setStatus('failed')
     }
   }
@@ -25,17 +35,28 @@ const Form = () => {
   return (
     <div className="wrap">
       <form ref={form} onSubmit={sendEmail} className="contact-form">
+        <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
+        <input type="hidden" name="from_name" value="Portfolio website" />
+        {/* Spam trap: hidden from people, so only bots tick it. */}
+        <input
+          type="checkbox"
+          name="botcheck"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          style={{ display: 'none' }}
+        />
         <div className="field">
-          <label htmlFor="from_name">Name</label>
-          <input id="from_name" name="from_name" type="text" autoComplete="name" required />
+          <label htmlFor="name">Name</label>
+          <input id="name" name="name" type="text" autoComplete="name" required />
         </div>
         <div className="field">
-          <label htmlFor="from_email">Email</label>
-          <input id="from_email" name="from_email" type="email" autoComplete="email" required />
+          <label htmlFor="email">Email</label>
+          <input id="email" name="email" type="email" autoComplete="email" required />
         </div>
         <div className="field field-wide">
-          <label htmlFor="from_subject">Subject</label>
-          <input id="from_subject" name="from_subject" type="text" required />
+          <label htmlFor="subject">Subject</label>
+          <input id="subject" name="subject" type="text" required />
         </div>
         <div className="field field-wide">
           <label htmlFor="message">Message</label>

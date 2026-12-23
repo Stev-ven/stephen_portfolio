@@ -29,9 +29,10 @@ home and projects pages.
 
 ## Contact form
 
-Messages are sent through [EmailJS](https://www.emailjs.com). The service, template and
-public key are set in `src/components/Form.jsx`. The field names (`from_name`,
-`from_email`, `from_subject`, `message`) must match the EmailJS template.
+Messages are sent through [Web3Forms](https://web3forms.com), which emails them to the
+address the access key was created with. The key is set in `src/components/Form.jsx`;
+it is meant to be public. `email` becomes the reply-to address and `subject` the email
+subject.
 
 ## Deploy
 

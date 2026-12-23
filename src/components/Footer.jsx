@@ -1,18 +1,20 @@
 import './FooterStyles.css'
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
+import { email, phones } from '../contactDetails'
 
 const Footer = () => (
   <footer className="footer">
     <div className="wrap footer-inner">
       <div>
         <h2>Have a project in mind?</h2>
-        <a className="footer-email" href="mailto:wajastephenofficial@gmail.com">
-          wajastephenofficial@gmail.com
+        <a className="footer-email" href={`mailto:${email}`}>
+          {email}
         </a>
       </div>
       <ul className="footer-links">
-        <li><a href="tel:+233559128632">+233 559 128 632</a></li>
-        <li><a href="tel:+233501309911">+233 501 309 911</a></li>
+        {phones.map((phone) => (
+          <li key={phone.href}><a href={phone.href}>{phone.label}</a></li>
+        ))}
         <li>
           <a href="https://www.linkedin.com/in/stephen-waja-35852337a/">
             <FaLinkedin aria-hidden="true" /> LinkedIn

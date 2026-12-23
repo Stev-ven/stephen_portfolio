@@ -20,5 +20,30 @@
 }
 
 .contact-panel .contact-form {
-  padding-block: 2rem clamp(2rem, 5vw, 3rem);
+  padding-block: 2rem;
+}
+
+/* Email and phone numbers under the form */
+.contact-direct {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem 4rem;
+  max-width: 720px;
+  margin-inline: auto;
+  padding-block: 1.75rem clamp(2rem, 5vw, 3rem);
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.contact-direct dt {
+  font-weight: 600;
+}
+
+.contact-direct dd {
+  margin: 0;
+}
+
+.contact-direct a {
+  overflow-wrap: anywhere;
 }

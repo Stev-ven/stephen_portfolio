@@ -1,5 +1,6 @@
 import './FormStyles.css'
 import { useRef, useState } from 'react'
+import { email } from '../contactDetails'
 
 // Web3Forms emails each message to the address the access key was created with.
 // The key is meant to be public, so it can live in the page.
@@ -71,7 +72,7 @@ const Form = () => {
             {status === 'failed' && (
               <>
                 Your message wasn’t sent. Please try again, or email me at{' '}
-                <a href="mailto:wajastephenofficial@gmail.com">wajastephenofficial@gmail.com</a>.
+                <a href={`mailto:${email}`}>{email}</a>.
               </>
             )}
           </p>
